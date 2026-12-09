@@ -9,13 +9,13 @@
   --color-concreto: #e4e5e1;
   --color-papel: #f8f8f5;
   --color-grafite: #1e2427;
-  --color-lapis: #5f686d;
+  --color-lapis: #5a6368; /* um tom abaixo do app: contraste AA sobre concreto */
   --color-linha: #cdd0cb;
   --color-interdicao: #c2361f;
   --color-interdicao-claro: #f6e3df;
   --color-prumo: #22614d;
   --color-prumo-claro: #dcebe5;
-  --color-trena: #9a6a06;
+  --color-trena: #916405; /* idem, sobre papel */
   --color-trena-claro: #f5e9c8;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
@@ -76,7 +76,18 @@ body {
     }
   }
 
-  /* Entrada do topo, uma vez, no carregamento. */
+  /*
+   * Entrada do texto do topo: só desloca, sem partir de opacidade 0. Texto que nasce
+   * invisível deixa de contar como LCP e o navegador passa a medir pela demo, bem mais tarde.
+   */
+  --animate-entrar: entrar 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes entrar {
+    from {
+      transform: translateY(18px);
+    }
+  }
+
+  /* Entrada da demonstração, uma vez, no carregamento. */
   --animate-subir: subir 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   @keyframes subir {
     from {

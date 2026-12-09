@@ -195,7 +195,7 @@ function Cartao({
           <Chamada n={n} />
           <span className="text-[11px] font-semibold tracking-[0.12em] text-lapis uppercase">{tipo}</span>
           {trava ? (
-            <span className="ml-auto inline-flex items-center gap-1 bg-interdicao-claro px-1.5 py-0.5 text-[11px] font-semibold text-interdicao">
+            <span className="ml-auto inline-flex items-center gap-1 bg-interdicao px-1.5 py-0.5 text-[11px] font-semibold text-papel">
               <OctagonAlert className="size-3" aria-hidden />
               Trava: Gesso
             </span>

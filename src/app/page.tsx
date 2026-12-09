@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, FileSpreadsheet, FileText, Image as ImageIcon, MessageSquareText, Mic, OctagonAlert } from "lucide-react";
 import { AppMark } from "@/components/app-mark";
@@ -6,18 +5,7 @@ import { GrupoDemo } from "@/components/landing/grupo-demo";
 import { Chamada, Cota, CtaPrincipal, FitaZebrada } from "@/components/landing/primitives";
 import { Revelador } from "@/components/landing/revelador";
 import { appUrl } from "@/lib/app-url";
-
-export const metadata: Metadata = {
-  title: { absolute: "kullAi · O grupo da obra vira gasto, pendência e diário" },
-  description:
-    "O kullAi entra no grupo de WhatsApp da obra, fica calado e transforma áudio do mestre, comprovante de Pix e PDF de orçamento em gastos, pendências, diário e lista de materiais. Para engenheiros, empreiteiros e quem está reformando.",
-  openGraph: {
-    title: "O grupo da obra já fala tudo. O kullAi anota.",
-    description: "Gastos, pendências, diário e materiais tirados do grupo de WhatsApp da obra, sem ninguém mudar de hábito.",
-    locale: "pt_BR",
-    type: "website",
-  },
-};
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 /**
  * Preço mensal pelas obras usadas no mês: conta toda obra ativa em algum dia do
@@ -127,11 +115,13 @@ function Topo() {
 function Abertura() {
   return (
     <section className="mx-auto max-w-6xl px-5 pt-8 pb-16 md:pt-14">
-      <p className="animate-subir text-sm font-semibold text-lapis">Para engenheiros, empreiteiros e quem está reformando</p>
-      <h1 className="wide animate-subir mt-4 max-w-4xl [animation-delay:80ms] text-[2.6rem] leading-[1.02] font-bold tracking-tight text-balance md:text-6xl lg:text-7xl">
+      <p className="animate-entrar text-sm font-semibold text-lapis">
+        Controle de obra pelo WhatsApp · Para engenheiros, empreiteiros e quem está reformando
+      </p>
+      <h1 className="wide animate-entrar mt-4 [animation-delay:40ms] max-w-4xl text-[2.6rem] leading-[1.02] font-bold tracking-tight text-balance md:text-6xl lg:text-7xl">
         A obra já fala tudo no grupo do WhatsApp. <span className="text-interdicao">O kullAi anota.</span>
       </h1>
-      <div className="animate-subir mt-7 grid gap-8 [animation-delay:200ms] md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end">
+      <div className="animate-entrar mt-7 grid gap-8 [animation-delay:120ms] md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end">
         <p className="max-w-2xl text-lg leading-relaxed text-lapis md:text-xl">
           O kullAi é uma IA que entra no grupo da obra como mais um participante. Ela lê áudio do mestre, foto de comprovante e PDF
           de orçamento em silêncio e organiza tudo num painel que você abre no celular ou no computador:{" "}
@@ -204,7 +194,7 @@ function ComoFunciona() {
       <ol className="mt-12 grid gap-px border border-grafite/15 bg-grafite/15 md:grid-cols-3">
         {ETAPAS.map((etapa, i) => (
           <li key={etapa.titulo} data-reveal style={{ transitionDelay: `${i * 120}ms` }} className="flex flex-col bg-concreto p-6 md:p-7">
-            <span className="wide text-5xl font-bold text-grafite/15 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+            <span className="wide text-5xl font-bold text-grafite/15 tabular-nums" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
             <h3 className="mt-5 text-xl font-bold">{etapa.titulo}</h3>
             <p className="mt-2 leading-relaxed text-lapis">{etapa.texto}</p>
             {"detalhe" in etapa ? (
@@ -460,8 +450,9 @@ function Comparacao() {
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-lapis">
         Sistema de obra bom não adianta se o mestre não abre. O kullAi parte do único lugar que toda a equipe já usa.
       </p>
-      <div className="mt-10 overflow-x-auto">
+      <div className="mt-10 overflow-x-auto" tabIndex={0} role="region" aria-label="Comparação entre planilha, app de gestão de obra e kullAi">
         <table className="w-full min-w-[720px] border-collapse text-left">
+          <caption className="sr-only">Planilha ou caderno, app de gestão de obra e kullAi, critério por critério</caption>
           <thead>
             <tr className="border-b-2 border-grafite text-sm">
               <th scope="col" className="w-[22%] py-3 pr-4 font-medium text-lapis">
@@ -623,6 +614,63 @@ function Fechamento() {
   );
 }
 
+/**
+ * Dados estruturados (schema.org): organização, site, o produto com os planos mensais
+ * e as dúvidas. Gerados das mesmas constantes da página para não divergirem do que está visível.
+ */
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organizacao`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon.svg`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#site`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE_URL}/#organizacao` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      description: SITE_DESCRIPTION,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE_URL}/#organizacao` },
+      offers: PLANOS.map((plano) => ({
+        "@type": "Offer",
+        name: plano.nome,
+        description: plano.para,
+        price: plano.preco,
+        priceCurrency: "BRL",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: plano.preco,
+          priceCurrency: "BRL",
+          billingDuration: "P1M",
+          unitCode: "MON",
+        },
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((item) => ({
+        "@type": "Question",
+        name: item.p,
+        acceptedAnswer: { "@type": "Answer", text: item.r },
+      })),
+    },
+  ],
+};
+
 function Rodape() {
   return (
     <footer className="border-t border-grafite/15">
@@ -630,7 +678,7 @@ function Rodape() {
         <div className="flex items-center gap-2.5">
           <AppMark className="size-6" />
           <span className="wide font-bold text-grafite">kullAi</span>
-          <span>· kullai.com.br</span>
+          <span>· Controle de obra pelo WhatsApp</span>
         </div>
         <nav className="flex gap-5 sm:ml-auto" aria-label="Conta">
           <a href={appUrl("/login")} className="hover:text-grafite">
@@ -648,8 +696,12 @@ function Rodape() {
 export default function LandingPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }} />
+      <a href="#conteudo" className="sr-only z-50 bg-grafite px-4 py-3 font-semibold text-papel focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+        Pular para o conteúdo
+      </a>
       <Topo />
-      <main>
+      <main id="conteudo">
         <Abertura />
         <Problema />
         <ComoFunciona />

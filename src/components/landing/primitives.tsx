@@ -24,7 +24,7 @@ export function Chamada({ n, className = "" }: { n: number; className?: string }
   return (
     <span
       className={`wide inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-interdicao text-[10px] font-bold text-papel tabular-nums ${className}`}
-      aria-label={`Marcador ${n}`}
+      aria-hidden
     >
       {n}
     </span>
