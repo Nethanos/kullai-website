@@ -52,8 +52,8 @@ export default async function Image() {
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <svg width="56" height="56" viewBox="0 0 64 64">
               <rect width="64" height="64" rx="12" fill={COR.grafite} />
-              <rect x="14" y="14" width="36" height="36" rx="3" fill="none" stroke={COR.papel} strokeWidth="5" />
-              <path d="M14 42 L42 14 H50 L14 50 Z" fill={COR.interdicao} />
+              <path d="M12 11h21v15H12zM12 30h15v15h-5l-10 9zM31 30h21v15H31z" fill={COR.papel} />
+              <rect x="37" y="11" width="15" height="15" fill={COR.interdicao} />
             </svg>
             <span style={{ fontFamily: "Archivo Wide", fontSize: 34, fontWeight: 800 }}>kullAi</span>
           </div>
